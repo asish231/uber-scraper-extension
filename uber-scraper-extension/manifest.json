@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Uber Ride Scraper",
+  "version": "1.0.0",
+  "description": "Scrape Uber ride options and prices. Connect via API to automate fare comparisons.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://m.uber.com/*",
+    "https://www.uber.com/*",
+    "http://localhost:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://m.uber.com/*",
+        "https://www.uber.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content-styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Uber Ride Scraper"
+  }
+}

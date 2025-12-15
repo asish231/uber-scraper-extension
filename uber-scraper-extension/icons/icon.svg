@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+    <linearGradient id="car" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff"/>
+      <stop offset="100%" style="stop-color:#e0e0e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <g transform="translate(20, 36)">
+    <!-- Car body -->
+    <path d="M10 35 L18 20 L70 20 L78 35 L85 35 L85 50 L80 50 L80 55 L70 55 L70 50 L18 50 L18 55 L8 55 L8 50 L3 50 L3 35 Z" fill="url(#car)"/>
+    <!-- Windows -->
+    <path d="M22 22 L28 35 L60 35 L66 22 Z" fill="#3b82f6" opacity="0.8"/>
+    <!-- Wheels -->
+    <circle cx="22" cy="50" r="8" fill="#333"/>
+    <circle cx="22" cy="50" r="4" fill="#666"/>
+    <circle cx="66" cy="50" r="8" fill="#333"/>
+    <circle cx="66" cy="50" r="4" fill="#666"/>
+    <!-- Headlights -->
+    <rect x="78" y="38" width="6" height="4" rx="1" fill="#fbbf24"/>
+    <rect x="4" y="38" width="6" height="4" rx="1" fill="#ef4444"/>
+  </g>
+  <!-- Data lines -->
+  <g stroke="#22c55e" stroke-width="2" fill="none" opacity="0.8">
+    <path d="M95 75 L105 75"/>
+    <path d="M95 82 L110 82"/>
+    <path d="M95 89 L100 89"/>
+  </g>
+</svg>

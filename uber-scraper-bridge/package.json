@@ -1,0 +1,23 @@
+{
+    "name": "uber-scraper-bridge",
+    "version": "1.0.0",
+    "description": "Bridge server for Uber Ride Scraper extension - API interface for scraping Uber rides",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node --watch server.js"
+    },
+    "dependencies": {
+        "cors": "^2.8.5",
+        "express": "^4.18.2",
+        "ws": "^8.14.2"
+    },
+    "keywords": [
+        "uber",
+        "scraper",
+        "bridge",
+        "api"
+    ],
+    "author": "Uber Scraper",
+    "license": "MIT"
+}

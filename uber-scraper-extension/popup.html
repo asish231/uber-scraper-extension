@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uber Ride Scraper</title>
+    <link rel="stylesheet" href="popup.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                        fill="currentColor" />
+                </svg>
+                <span class="logo-text">Uber Scraper</span>
+            </div>
+            <div class="connection-status" id="connectionStatus">
+                <span class="status-dot disconnected"></span>
+                <span class="status-text">Disconnected</span>
+            </div>
+        </header>
+
+        <!-- Quick Stats -->
+        <div class="stats-row" id="statsRow" style="display: none;">
+            <div class="stat-card cheapest">
+                <div class="stat-label">Cheapest</div>
+                <div class="stat-value" id="cheapestRide">-</div>
+                <div class="stat-price" id="cheapestPrice">-</div>
+            </div>
+            <div class="stat-card fastest">
+                <div class="stat-label">Fastest</div>
+                <div class="stat-value" id="fastestRide">-</div>
+                <div class="stat-eta" id="fastestEta">-</div>
+            </div>
+        </div>
+
+        <!-- Location Info -->
+        <div class="location-info" id="locationInfo" style="display: none;">
+            <div class="location-row">
+                <span class="location-icon pickup">●</span>
+                <span class="location-text" id="pickupLocation">-</span>
+            </div>
+            <div class="location-divider"></div>
+            <div class="location-row">
+                <span class="location-icon dropoff">■</span>
+                <span class="location-text" id="dropoffLocation">-</span>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+            <button class="btn btn-primary" id="scrapeBtn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 4h16v16H4V4z" stroke="currentColor" stroke-width="2" />
+                    <path d="M9 10h6M9 14h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                Scrape Rides
+            </button>
+            <button class="btn btn-secondary" id="openUberBtn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" />
+                    <path d="M15 3h6v6M10 14L21 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                Open Uber
+            </button>
+        </div>
+
+        <!-- Rides List -->
+        <div class="rides-section" id="ridesSection" style="display: none;">
+            <div class="section-header">
+                <h3>Available Rides</h3>
+                <span class="ride-count" id="rideCount">0</span>
+            </div>
+            <div class="rides-list" id="ridesList">
+                <!-- Rides will be populated here -->
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                <path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <p>Navigate to Uber and click <strong>Scrape Rides</strong> to get started</p>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-state" id="loadingState" style="display: none;">
+            <div class="spinner"></div>
+            <p>Scraping rides...</p>
+        </div>
+
+        <!-- Export Buttons -->
+        <div class="export-section" id="exportSection" style="display: none;">
+            <button class="btn btn-export" id="exportJsonBtn">
+                <span>📋</span> Copy JSON
+            </button>
+            <button class="btn btn-export" id="exportCsvBtn">
+                <span>📊</span> Copy CSV
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <span class="footer-text">Last scraped: <span id="lastScrapeTime">Never</span></span>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
