@@ -91,6 +91,51 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // V2: Search and Scrape with user input
+    async function searchAndScrape() {
+        const pickupInput = document.getElementById('pickupInput');
+        const dropoffInput = document.getElementById('dropoffInput');
+
+        const pickup = pickupInput.value.trim();
+        const dropoff = dropoffInput.value.trim();
+
+        // Validation
+        if (!pickup && !dropoff) {
+            showToast('Please enter at least one location', 'error');
+            pickupInput.focus();
+            return;
+        }
+
+        showLoading(true);
+        showToast('Searching on Uber...', 'success');
+
+        try {
+            // Send search request to background script
+            chrome.runtime.sendMessage({
+                action: 'searchAndScrape',
+                pickup: pickup,
+                dropoff: dropoff
+            }, (response) => {
+                showLoading(false);
+
+                if (chrome.runtime.lastError) {
+                    showToast('Error: ' + chrome.runtime.lastError.message, 'error');
+                    return;
+                }
+
+                if (response?.success) {
+                    // Data will come via scrapedData message
+                    showToast('Searching... Please wait for results', 'success');
+                } else {
+                    showToast(response?.error || 'Failed to search', 'error');
+                }
+            });
+        } catch (error) {
+            showLoading(false);
+            showToast('Error: ' + error.message, 'error');
+        }
+    }
+
     // Render scraped data
     function renderData(data) {
         if (!data || !data.rides || data.rides.length === 0) {
@@ -255,10 +300,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Event listeners
-    scrapeBtn.addEventListener('click', scrapeRides);
+    const searchBtn = document.getElementById('searchBtn');
+    const pickupInput = document.getElementById('pickupInput');
+    const dropoffInput = document.getElementById('dropoffInput');
+
+    searchBtn.addEventListener('click', searchAndScrape);
     openUberBtn.addEventListener('click', openUber);
     exportJsonBtn.addEventListener('click', exportJSON);
     exportCsvBtn.addEventListener('click', exportCSV);
+
+    // Enter key support for inputs
+    pickupInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            dropoffInput.focus();
+        }
+    });
+
+    dropoffInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            searchAndScrape();
+        }
+    });
 
     // Listen for messages from background
     chrome.runtime.onMessage.addListener((message) => {

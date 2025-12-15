@@ -41,27 +41,35 @@
             </div>
         </div>
 
-        <!-- Location Info -->
-        <div class="location-info" id="locationInfo" style="display: none;">
-            <div class="location-row">
-                <span class="location-icon pickup">●</span>
-                <span class="location-text" id="pickupLocation">-</span>
+        <!-- Location Input Section (V2) -->
+        <div class="location-input-section">
+            <div class="input-group">
+                <label for="pickupInput" class="input-label">
+                    <span class="location-icon pickup">●</span>
+                    <span>Pickup Location</span>
+                </label>
+                <input type="text" id="pickupInput" class="location-input" placeholder="Enter pickup location..."
+                    autocomplete="off" />
             </div>
-            <div class="location-divider"></div>
-            <div class="location-row">
-                <span class="location-icon dropoff">■</span>
-                <span class="location-text" id="dropoffLocation">-</span>
+
+            <div class="input-group">
+                <label for="dropoffInput" class="input-label">
+                    <span class="location-icon dropoff">■</span>
+                    <span>Dropoff Location</span>
+                </label>
+                <input type="text" id="dropoffInput" class="location-input" placeholder="Enter dropoff location..."
+                    autocomplete="off" />
             </div>
         </div>
 
-        <!-- Action Buttons -->
+        <!-- Action Buttons (V2) -->
         <div class="actions">
-            <button class="btn btn-primary" id="scrapeBtn">
+            <button class="btn btn-primary btn-search" id="searchBtn">
                 <svg class="btn-icon" viewBox="0 0 24 24" fill="none">
-                    <path d="M4 4h16v16H4V4z" stroke="currentColor" stroke-width="2" />
-                    <path d="M9 10h6M9 14h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+                    <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                 </svg>
-                Scrape Rides
+                Search & Scrape
             </button>
             <button class="btn btn-secondary" id="openUberBtn">
                 <svg class="btn-icon" viewBox="0 0 24 24" fill="none">
@@ -72,6 +80,19 @@
                 </svg>
                 Open Uber
             </button>
+        </div>
+
+        <!-- Location Info (Shows after search) -->
+        <div class="location-info" id="locationInfo" style="display: none;">
+            <div class="location-row">
+                <span class="location-icon pickup">●</span>
+                <span class="location-text" id="pickupLocation">-</span>
+            </div>
+            <div class="location-divider"></div>
+            <div class="location-row">
+                <span class="location-icon dropoff">■</span>
+                <span class="location-text" id="dropoffLocation">-</span>
+            </div>
         </div>
 
         <!-- Rides List -->

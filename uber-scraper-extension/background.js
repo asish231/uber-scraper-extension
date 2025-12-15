@@ -271,6 +271,40 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     })();
     return true; // Keep channel open for async response
 
+  } else if (message.action === 'searchAndScrape') {
+    // V2: Handle search and scrape with user input
+    (async () => {
+      try {
+        const { pickup, dropoff } = message;
+
+        if (!pickup && !dropoff) {
+          sendResponse({ success: false, error: 'At least one location is required' });
+          return;
+        }
+
+        // Get or create Uber tab
+        const tab = await getOrCreateUberTab();
+        await ensureContentScript(tab.id);
+
+        // Send search command to content script with locations
+        chrome.tabs.sendMessage(tab.id, {
+          action: 'scrape',
+          pickup: pickup,
+          dropoff: dropoff
+        }, (response) => {
+          if (chrome.runtime.lastError) {
+            sendResponse({ success: false, error: chrome.runtime.lastError.message });
+          } else {
+            // The actual data will come via 'scrapedData' message
+            sendResponse({ success: true, message: 'Search initiated' });
+          }
+        });
+      } catch (error) {
+        sendResponse({ success: false, error: error.message });
+      }
+    })();
+    return true; // Keep channel open for async response
+
   } else if (message.action === 'getConnectionStatus') {
     sendResponse({ connected: isConnected });
   } else if (message.action === 'getLastData') {
